@@ -1,5 +1,11 @@
-I made that just for fun and to try new things.
+# File Encryption & Decryption CLI Tool (XOR Cipher)
 
-Its not my first time making a encoding app but i thout it will be fun.
+A fast, lightweight command-line tool written in C that encrypts and decrypts binary or plain text files using a custom secret key and bitwise XOR operation.
 
-Its a XOR cipher that takes there inputs first and input file second and output file third a password key to encrypt and decrypt the text.
+---
+
+### 🚀 Features
+
+- **Symmetric Encryption:** Uses the bitwise XOR operator (`^`) so the same key encrypts and decrypts files.
+- **Binary Safe:** Handles any file format (`.txt`, `.bin`, images, or documents) using binary stream reading (`rb`/`wb`).
+- **Memory Safe:** Implements bounds-checking key indexing to prevent memory leaks or overflows.
