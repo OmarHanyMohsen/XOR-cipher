@@ -1,51 +1,86 @@
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #define MAX 255
 
-void processe(char *input, char *output, char *key);
+bool processe(char *input, char *output, char *key);
 void remove_tale(char *str);
+void print_exit(void);
 
-int main(void)
+int main(int argc, char *argv[])
 {
     char input_path[MAX] = "";
     char output_path[MAX] = "";
     char password[MAX] = "";
 
-    // Gets input file path from user
-    while (strlen(input_path) == 0)
+    if (argc == 4)
     {
-        printf("Intet input path:");
-        if (fgets(input_path, sizeof(input_path), stdin) != NULL)
+        snprintf(input_path, sizeof(input_path), "%s", argv[1]);
+        snprintf(output_path, sizeof(output_path), "%s", argv[2]);
+        snprintf(password, sizeof(password), "%s", argv[3]);
+    }
+    else if (argc == 1)
+    {
+
+        printf("\n=================================\n");
+        printf("|           XOR-Cipher          |\n");
+        printf("=================================\n");
+        printf("\n");
+
+        // Gets input file path from user
+        while (strlen(input_path) == 0)
         {
-            remove_tale(input_path);
+            printf("Enter input path:");
+            if (fgets(input_path, sizeof(input_path), stdin) != NULL)
+            {
+                remove_tale(input_path);
+            }
+        }
+
+        // Gets output file path from user
+        while (strlen(output_path) == 0)
+        {
+            printf("Enter output path:");
+            if (fgets(output_path, sizeof(output_path), stdin) != NULL)
+            {
+                remove_tale(output_path);
+            }
+        }
+
+        // Gets password key from user
+        while (strlen(password) == 0)
+        {
+            printf("Enter password:");
+            if (fgets(password, sizeof(password), stdin) != NULL)
+            {
+                remove_tale(password);
+            }
         }
     }
-
-    // Gets output file path from user
-    while (strlen(output_path) == 0)
+    else
     {
-        printf("Intet output path:");
-        if (fgets(output_path, sizeof(output_path), stdin) != NULL)
-        {
-            remove_tale(output_path);
-        }
+        printf("Error: Usage is: %s <input_path> <output_path> <password>\n", argv[0]);
+        print_exit();
+        return EXIT_FAILURE;
     }
 
-    // Gets password key from user
-    while (strlen(password) == 0)
+    if (!processe(input_path, output_path, password))
     {
-        printf("Intet password:");
-        if (fgets(password, sizeof(password), stdin) != NULL)
-        {
-            remove_tale(password);
-        }
+        print_exit();
+        return EXIT_FAILURE;
     }
 
-    processe(input_path, output_path, password);
-
+    print_exit();
     return EXIT_SUCCESS;
+}
+
+void print_exit(void)
+{
+    printf("\n=================================\n");
+    printf("|               EXIT            |\n");
+    printf("=================================\n");
 }
 
 // Removes the new line (\n) from fgets
@@ -59,13 +94,26 @@ void remove_tale(char *str)
 }
 
 // Processe the input to encode or decode it
-void processe(char *input, char *output, char *key)
+bool processe(char *input, char *output, char *key)
 {
+    if (strcmp(input, output) == 0)
+    {
+        printf("Error: Input and output paths cannot be the same!\n");
+        return false;
+    }
+
+    size_t keylen = strlen(key);
+    if (keylen == 0)
+    {
+        printf("Error: Password cannot be empty!\n");
+        return false;
+    }
+
     FILE *input_file = fopen(input, "rb");
     if (input_file == NULL)
     {
         printf("Error: Input file did not open correctly!\n");
-        exit(EXIT_FAILURE);
+        return false;
     }
 
     FILE *output_file = fopen(output, "wb");
@@ -73,17 +121,9 @@ void processe(char *input, char *output, char *key)
     {
         printf("Error: Output file did not open correctly!\n");
         fclose(input_file);
-        exit(EXIT_FAILURE);
+        return false;
     }
 
-    size_t keylen = strlen(key);
-    if (keylen == 0)
-    {
-        printf("Error: password cannot be empty!\n");
-        fclose(input_file);
-        fclose(output_file);
-        exit(EXIT_FAILURE);
-    }
     size_t index = 0;
     int current;
 
@@ -102,8 +142,9 @@ void processe(char *input, char *output, char *key)
         }
     }
 
-    printf("Successfully encoded %s to %s", input, output);
+    printf("Successfully encoded %s to %s\n", input, output);
 
     fclose(input_file);
     fclose(output_file);
+    return true;
 }

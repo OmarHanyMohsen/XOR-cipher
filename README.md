@@ -1,13 +1,26 @@
-# File Encryption & Decryption CLI Tool (XOR Cipher)
+# XOR-cipher
 
-A fast, lightweight command-line tool written in C that encrypts and decrypts binary or plain text files using a custom secret key and bitwise XOR operation.
+![Language](https://img.shields.io/badge/language-C11-blue.svg)
+![License](https://img.shields.io/badge/license-MIT-green.svg)
 
----
+A lightweight command-line file encryption and decryption tool written in C using a repeating-key XOR cipher.
 
-### 🚀 Features
+## Features
 
-- **Symmetric Encryption:** Uses the bitwise XOR operator (`^`) so the same key encrypts and decrypts files.
-- **Binary Safe:** Handles any file format (`.txt`, `.bin`, images, or documents) using binary stream reading (`rb`/`wb`).
-- **Memory Safe:** Implements bounds-checking key indexing to prevent memory leaks or overflows.
+- **Repeating-Key XOR Encryption:** Cycles through multi-character passwords rather than a single static byte.
+- **Binary-Safe File I/O:** Reads and writes in binary mode (`rb` / `wb`), preserving plain text, images, PDFs, and executables without newline or control-byte corruption.
+- **Dual Interface:** Supports fast command-line arguments as well as interactive prompts when launched with no arguments.
+- **Overwrite Protection:** Prevents accidentally wiping files when input and output paths match.
 
-**best**
+## How It Works
+
+The bitwise XOR (`^`) operation is symmetric—applying the same key twice restores the original bytes:
+
+- **Encrypt:** `Plaintext ^ Key = Ciphertext`
+- **Decrypt:** `Ciphertext ^ Key = Plaintext`
+
+## Build
+
+Compile directly with GCC:
+```bash
+gcc -Wall -Wextra -std=c11 -O2 -o xor_cipher xor_cipher.c
