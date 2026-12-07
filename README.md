@@ -3,8 +3,6 @@
 ![Language](https://img.shields.io/badge/language-C11-blue.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 
-#### Video Demo: <URL HERE>
-
 #### Description:
 
 **XOR-cipher** is a lightweight, cross-platform command-line file encryption and decryption utility written in C11. Unlike basic textbook cipher exercises that only shift printable ASCII characters in memory, XOR-cipher operates directly on raw binary streams using a repeating multi-character key, allowing users to encrypt and restore any file type—including plain text documents, images, PDFs, archives, and compiled executables—without newline translation or null-byte truncation.
@@ -51,8 +49,6 @@ During processing, the program tracks a persistent key index across buffer reads
 3. **Security Scope Disclaimer:** A repeating-key XOR cipher is vulnerable to Kasiski examination and frequency analysis when the key length is much shorter than the file size. This tool is built for educational purposes, lightweight obfuscation, and demonstrating low-level binary file handling in C rather than high-security cryptographic storage.
 
 ---
-
-### Build & Usage
 
 #### Compile with `make` or `gcc`
 ```bash
